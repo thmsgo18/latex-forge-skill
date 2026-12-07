@@ -125,8 +125,8 @@ making any edit.** It documents:
 - custom LaTeX commands defined by the template's styles
 - how to add sections, bibliography entries, images, and appendices
 - common compilation errors and their fixes
-- files that must **not** be modified (usually `styles/packages/*` and
-  `assets/logos/`)
+- files that must **not** be modified (usually `styles/packages/*`; the logos
+  in `assets/logos/` are managed with `latex-forge logo`)
 
 Treat `AGENTS.md` as the source of truth for that project; this skill covers
 everything *before* and *around* it (choosing/installing the template,
@@ -145,6 +145,12 @@ too, see [references/commands.md](references/commands.md#profile) for the
 profile schema (`~/.latex-forge/profile.toml`) — write it directly with the
 file tools rather than `latex-forge profile set`, which requires an
 interactive terminal.
+
+For the university or UFR logo on the title page, find the institution with
+`latex-forge logo search "<name>"`, then run `latex-forge logo add <ref>` in
+the project folder for this document, and `latex-forge logo use <ref>` if the
+user wants it on every future project too. See
+[references/commands.md](references/commands.md#logos).
 
 ## Step 7 - Write the content
 
