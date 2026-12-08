@@ -70,6 +70,10 @@ as usual (it reads the profile automatically).
 | `company` | professional | Company |
 | `department` | professional | Department / Service |
 | `job_title` | professional | Job title |
+| `university_id` | logos | Institution in the logo catalogue (set it with `latex-forge logo use`) |
+| `faculty_id` | logos | Component (UFR, faculty, IUT...) of that institution |
+| `custom_logos_dir` | logos | Folder of the user's own logos (default `~/.latex-forge/logos/custom`) |
+| `company_logo` | logos | File name, in that folder, that fills `\companylogo` |
 
 Example:
 
@@ -80,7 +84,7 @@ email = "alice.martin@example.com"
 
 github = "alice-martin"
 
-university = "Universite Paris Cite"
+university = "Example University"
 program = "Master of Computer Science"
 supervisor = "Pr. Sophie Lefebvre"
 ```
@@ -91,6 +95,35 @@ Other commands:
 |---|---|
 | `latex-forge profile show` | Display the current profile. |
 | `latex-forge profile clear` | Delete the profile file. |
+
+## Logos
+
+Institution logos (universities and their UFR, faculties, IUT...) come from
+the catalogue in the gallery repository (`logos/`, indexed by `logos.json`).
+Once the profile points at an institution, every new project gets its logos
+in `assets/logos/` — `university.<ext>` (default variant),
+`university-black.<ext>` / `university-white.<ext>`, `faculty.<ext>` — and
+`frontmatter/metadata.tex` points `\universitylogo` / `\facultylogo` at them.
+Files of the user's own logos folder are copied too; the main one fills
+`\companylogo`. Without an institution in the profile, no institution logo
+is added (the template shows a "University logo" box).
+
+All these commands are non-interactive: no terminal prompt is needed.
+
+| Command | Description |
+|---|---|
+| `latex-forge logo search <words…> [--json]` | Find institutions and components (accents, case, acronyms and former names are matched). Each result has a ref: `<institution>` or `<institution>/<component>`. |
+| `latex-forge logo list [--country fr] [--city Paris] [--json]` | Whole catalogue; `--json` includes components and logo URLs. |
+| `latex-forge logo show <ref> [--json]` | Variants and components of an institution. |
+| `latex-forge logo use <ref>` / `--none` | Choose the institution (and component) in the profile, for every new project. Also sets `university` / `faculty` to the official names. |
+| `latex-forge logo add <ref> [--project DIR] [--json]` | Put an institution's logos into an existing project (replaces the previous `university*` / `faculty*` files) and update `\universitylogo` / `\facultylogo`. |
+| `latex-forge logo custom add <files…>` / `list [--json]` / `remove <name>` | Manage the user's own logos (PDF, PNG, JPG — convert SVG to PDF first). |
+| `latex-forge logo update` | Download the catalogue index again (it is cached for 24 h). |
+
+If the user's institution isn't in the catalogue, point them to
+<https://github.com/thmsgo18/latex-forge-gallery/issues/new?template=logo-request.yml>
+or put their logo file in `assets/logos/` and set `\universitylogo` to its
+file name. Never draw, recolour or download an institution's logo yourself.
 
 ## Configuration
 

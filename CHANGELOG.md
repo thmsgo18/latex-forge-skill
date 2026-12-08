@@ -4,6 +4,14 @@ All notable changes to the LaTeX Forge skill will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Institution logos: the skill finds the user's university or UFR in the
+  logo catalogue (`latex-forge logo search`) and puts its logos on the title
+  page (`logo add`) or in the profile for every new project (`logo use`).
+  `references/commands.md` documents the `logo` commands and the new profile
+  keys (`university_id`, `faculty_id`, `custom_logos_dir`, `company_logo`).
+
 ### Changed
 
 - The CLI is installed through latex-forge's one-line installer (uv, with
