@@ -4,6 +4,8 @@ All notable changes to the LaTeX Forge skill will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+
 ### Added
 
 - Institution logos: the skill finds the user's university or UFR in the
